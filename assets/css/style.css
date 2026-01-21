@@ -1,0 +1,361 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --primary: #ff7043;
+    --primary-dark: #ff5722;
+    --secondary: #ff9800;
+    --bg-body: #f5f6fa;
+    --white: #ffffff;
+    --text-main: #333333;
+    --text-muted: #777777;
+    --shadow-sm: 0 2px 10px rgba(0,0,0,.05);
+    --shadow-md: 0 8px 18px rgba(0,0,0,.06);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,.10);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Paste ini di dalam <style> atau file CSS Anda */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+}
+
+/* Memperbaiki gambar yang berjejer ke bawah */
+.category-grid, .grid-auto, #recipe-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card, .category-card, article {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card img, .category-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul { list-style: none; }
+
+img { max-width: 100%; display: block; }
+
+/* ==========================================================================
+   2. REUSABLE COMPONENTS (Buttons, Inputs, Cards)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ==========================================================================
+   3. NAVIGATION
+   ========================================================================== */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--white);
+    padding: 16px 5%;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+nav .logo img { height: 32px; width: auto; }
+
+.nav-action { display: flex; gap: 15px; }
+
+/* ==========================================================================
+   4. HERO & SEARCH
+   ========================================================================== */
+.hero-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.search-wrapper {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 16px 25px;
+    border-radius: 999px;
+    border: 1px solid #eee;
+    box-shadow: var(--shadow-md);
+    outline: none;
+    font-size: 16px;
+}
+
+/* ==========================================================================
+   5. GRID SYSTEMS (Category & Recipes)
+   ========================================================================== */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    margin-bottom: 30px;
+    font-size: 24px;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Specific for Category */
+/* Update ukuran gambar kategori agar lebih besar dan jelas */
+.category-card {
+    padding: 15px; /* Mengurangi padding dalam agar gambar punya ruang lebih luas */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-card img {
+    width: 100%;       /* Gambar memenuhi lebar kartu */
+    height: 120px;     /* Menambah tinggi gambar (sebelumnya mungkin hanya 80px) */
+    object-fit: cover; /* Memastikan gambar terpotong rapi tanpa gepeng */
+    border-radius: 10px; /* Sudut gambar agak melengkung agar estetik */
+    margin-bottom: 12px;
+}
+
+.category-card span {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+/* Specific for Recipe */
+.recipe-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.recipe-card-body {
+    padding: 15px;
+}
+
+.recipe-card {
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.recipe-card img {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ==========================================================================
+   6. AUTHENTICATION (Login/Register)
+   ========================================================================== */
+.auth-wrapper {
+    min-height: 100vh; /* Ini memastikan warna oranye memenuhi seluruh layar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff7043, #ff9800);
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--radius-sm);
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+footer {
+    background: var(--white);
+    padding: 60px 0 20px;
+    margin-top: 60px;
+    border-top: 1px solid #eee;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #f5f5f5;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.main-footer {
+    clear: both; /* Menghilangkan efek float dari elemen di atasnya */
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 768px) {
+    nav { flex-direction: column; gap: 15px; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .grid-auto { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+}
+
+/* CSS Tambahan agar sesuai dengan struktur lama Anda */
+.categories, .latest {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Mengatur gambar agar ukurannya seragam dan tidak pecah */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Memperbaiki posisi teks "Telusuri Berdasarkan" */
+h2 {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* Menyejajarkan menu kanan atas */
+.nav-action a {
+    text-decoration: none;
+    margin-left: 15px;
+    padding: 8px 20px;
+}
+
+.card.shadow {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    background: #fff;
+}
+.form-control:focus {
+    border-color: var(--primary) !important;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+}
